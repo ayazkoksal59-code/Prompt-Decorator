@@ -1,0 +1,31 @@
+name: Build Prompt Decorator Android
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Build Android 64-bit
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Download repository
+        uses: actions/checkout@v4
+
+      - name: Extract source package
+        run: |
+          unzip -q Prompt_Decorator_ULTRA_Android_Build_Package.zip -d .
+
+      - name: Build Geode mod
+        id: build
+        uses: geode-sdk/build-geode-mod@main
+        with:
+          sdk: given
+          target: Android64
+          path: ./Prompt_Decorator_ULTRA
+
+      - name: Upload build
+        uses: actions/upload-artifact@v4
+        with:
+          name: Prompt-Decorator-Android
+          path: ${{ steps.build.outputs.build-output }}/*.geode
